@@ -1,0 +1,291 @@
+/* Color Palette
+# - #F2EFE9 Isabeline
+# - #C20114 Red
+# - #0D0628 Dark Purple
+# - #002066 Royale Blue (traditional) 
+# - darkslateblue
+# - black
+# - font-family: "Quintessential", serif;
+# - font-family: "DM Serif Text", serif;
+*/
+
+/* Global styles 
+------------------------------------*/
+html {
+    box-sizing: border-box;
+}
+*, *::before, *::after {
+    box-sizing: inherit;
+}
+
+body {
+    background: #F2EFE9;
+    margin: 0;
+    font-family: "DM Serif Text", serif;
+    color: #0D0628;
+}
+
+h1, h2, h3 {
+    margin-top: 0;
+    font-family: "Quintessential", serif;
+}
+
+/* Wrap */
+.content-wrap {
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 80px 20px 40px; /* extra top padding for fixed nav */
+}
+
+/* Navigation (Flexbox)
+-------------------------------------*/
+.navi {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: black;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+    padding: 8px 10px;
+    z-index: 1000;
+}
+
+.navi a {
+    color: #F2EFE9;
+    text-decoration: none;
+    padding: 8px 12px;
+    font-size: 0.9rem;
+    text-align: center;
+    border-radius: 4px;
+}
+
+.navi a:hover {
+    background: #222;
+}
+
+/* Header 
+------------------------------------*/
+header .content-wrap {
+    display: flex;
+    flex-direction: column;        /* mobile: stacked */
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+    padding-top: 100px;            /* space under fixed nav */
+}
+
+/* Profile image */
+.profile-img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+}
+
+/* Header text */
+header h1 {
+    font-size: 2.5rem;
+    font-weight: 1300;
+    color: #0D0628;
+    margin-bottom: 5px;
+}
+
+header h2 {
+    margin: 0 0 10px;
+    font-size: 1.6rem;
+    color: #002066;
+}
+
+header p {
+    font-size: 1rem;
+    font-weight: 300;
+}
+
+/* Generic columns (used in work section)
+   Mobile: full width, stacked
+------------------------------------*/
+.column-narrow,
+.column-wide {
+    width: 100%;
+    padding-right: 0;
+    min-height: auto;
+}
+
+/* Work Experience
+------------------------------------*/
+.Work_exp {
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 0;
+}
+
+.Work_exp h2 {
+    width: 100%;
+    margin-bottom: 20px;
+    font-size: 2.2rem;
+    color: #0D0628;
+}
+
+.Work_exp h3 {
+    margin: 0 0 5px;
+    font-size: 1.4rem;
+    color: #002066;
+}
+
+.Work_exp .Job_name {
+    font-size: 1.1rem;
+    color: #C20114;
+}
+
+.Work_exp .Date {
+    font-size: 0.95rem;
+    color: darkslateblue;
+}
+
+.Work_exp .Sum {
+    font-size: 1rem;
+    font-weight: 300;
+    color: black;
+}
+
+/* Education
+------------------------------------*/
+.Ed {
+    border-radius: 12px;
+    padding: 40px 20px;
+    margin: 0 auto 40px;
+    background:
+        linear-gradient(to bottom right, rgba(0, 32, 102, 0.75), rgba(194, 1, 20, 0.65)),
+        url("../images/education-bg.jpg") center/cover no-repeat;
+    color: #F2EFE9;
+}
+
+.Ed h2 {
+    margin: 0 0 15px;
+    font-size: 2.2rem;
+    color: #F2EFE9;
+}
+
+.Ed h3 {
+    margin: 0 0 8px;
+    font-size: 1.5rem;
+    color: #F2EFE9;
+}
+
+.Ed .bs {
+    font-size: 1.1rem;
+    color: #FFD3D3;
+}
+
+.Ed .course {
+    font-size: 1rem;
+    font-weight: 300;
+    color: #F2EFE9;
+}
+
+/* Contact Info & Footer
+------------------------------------*/
+footer {
+    text-align: center;
+    padding: 20px 10px 30px;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.contact-info a {
+    padding: 10px;
+    display: inline-block;
+    text-decoration: none;
+    color: #0D0628;
+}
+
+.contact-info a i {
+    margin-right: 6px;
+}
+
+footer p2 {
+    display: block;
+    font-size: 0.9rem;
+    font-family: "DM Serif Text", serif;
+    color: #C20114;
+}
+
+/* =========================================
+   MEDIA QUERIES
+   Small = default (mobile)
+   Medium >= 600px
+   Large  >= 900px
+=========================================*/
+
+/* MEDIUM SCREENS (tablets, small laptops) */
+@media (min-width: 600px) {
+
+    .navi a {
+        font-size: 1rem;
+        padding: 10px 16px;
+    }
+
+    header .content-wrap {
+        flex-direction: row;       /* image + text side by side */
+        align-items: center;
+        text-align: left;
+    }
+
+    .profile-img {
+        width: 220px;
+        height: 220px;
+        margin-right: 30px;
+    }
+
+    .column-narrow {
+        width: 30%;
+        padding-right: 3%;
+    }
+
+    .column-wide {
+        width: 70%;
+    }
+}
+
+/* LARGE SCREENS (desktops) */
+@media (min-width: 900px) {
+
+    .content-wrap {
+        padding: 100px 40px 60px;
+    }
+
+    header h1 {
+        font-size: 3rem;
+    }
+
+    header h2 {
+        font-size: 1.9rem;
+    }
+
+    header p,
+    .Work_exp .Sum,
+    .Ed .course {
+        font-size: 1.05rem;
+    }
+
+    .navi {
+        justify-content: space-around;
+    }
+
+    .navi a {
+        flex: 0 0 auto;
+        font-size: 1rem;
+    }
+}
